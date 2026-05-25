@@ -426,10 +426,16 @@ static void handle_pointer_button(struct wl_listener *listener, void *data) {
 	struct wlr_pointer_button_event *event = data;
 
 	if (event->state == WL_POINTER_BUTTON_STATE_PRESSED) {
+		if (cursor->pressed_button_count == 0) {
+			wlr_cursor_set_scale(cursor->cursor, 0.8f);
+		}
 		cursor->pressed_button_count++;
 	} else {
 		if (cursor->pressed_button_count > 0) {
 			cursor->pressed_button_count--;
+			if (cursor->pressed_button_count == 0) {
+				wlr_cursor_set_scale(cursor->cursor, 1.0f);
+			}
 		} else {
 			sway_log(SWAY_ERROR, "Pressed button count was wrong");
 		}
